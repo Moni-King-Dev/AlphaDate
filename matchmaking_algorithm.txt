@@ -1,0 +1,54 @@
+START
+
+DEFINE each user with:
+    userId, name, gender, genderPreference, age, interests[], location
+
+FUNCTION calculateMatchScore(userA, userB):
+
+    IF userB.gender ≠ userA.genderPreference THEN
+        RETURN 0
+    END IF
+
+    interestMatch ← (number of common interests / total interests) * 100
+    ageDifference ← ABS(userA.age - userB.age)
+    
+    IF ageDifference ≤ 2 THEN
+        ageScore ← 100
+    ELSE IF ageDifference ≤ 5 THEN
+        ageScore ← 70
+    ELSE IF ageDifference ≤ 10 THEN
+        ageScore ← 40
+    ELSE
+        ageScore ← 0
+    END IF
+
+    locationScore ← (distance between userA and userB ≤ 10 km) ? 100 : 60
+
+    totalScore ← (0.5 * interestMatch) + (0.3 * ageScore) + (0.2 * locationScore)
+
+    RETURN totalScore
+
+END FUNCTION
+
+
+FUNCTION findBestMatches(currentUser):
+
+    matches ← empty list
+
+    FOR each user in users:
+        IF user.id ≠ currentUser.id THEN
+            matchPercentage ← calculateMatchScore(currentUser, user)
+            IF matchPercentage ≥ 60 THEN
+                ADD (user, matchPercentage) to matches
+            END IF
+        END IF
+    END FOR
+
+    SORT matches by matchPercentage DESC
+    RETURN top 5 matches
+
+END FUNCTION
+
+DISPLAY findBestMatches(currentUser)
+
+END
