@@ -1,29 +1,133 @@
-## AlphaDate – React + Spring Boot Dating App
+# ❤️ AlphaDate – React + Spring Boot Dating App
 
-AlphaDate is a full‑stack dating application built with **React + Vite** on the frontend and **Spring Boot + H2** on the backend. It features a **compatibility algorithm** that calculates a match percentage based on user age, location, and shared interests.
+**AlphaDate** is a full-stack dating application built with **React + Vite** on the frontend and **Spring Boot** on the backend.
+The app includes a simple **compatibility matching algorithm** that calculates a match percentage based on **age, location, and shared interests**.
 
-### Tech Stack
-- **Frontend**: React, TypeScript, Vite, Tailwind CSS
-- **Backend**: Spring Boot (Web, Spring Data JPA)
-- **Database**: H2 in‑memory database
+This project demonstrates how a modern frontend can interact with a RESTful backend to perform real-time profile matching.
 
-### How It Works
-- The user fills out a profile (name, age, gender, location, interests, optional photo + bio) in the React app.
-- The frontend calls a Spring Boot **`/api/match`** REST endpoint.
-- The backend reads sample profiles stored in **H2**, runs a compatibility algorithm, and returns the best match with a **compatibilityScore**.
+---
 
-### Running the Project Locally
-1. **Backend (Spring Boot)**
-   - Open the `demo` folder in your IDE.
-   - Make sure you have Java 17+ and Maven installed.
-   - Run the main class `com.example.demo.DemoApplication`.
-   - The backend will start on `http://localhost:8080` and use an in‑memory H2 database.
+# ✨ Features
 
-2. **Frontend (React)**
-   - From the project root:
-     - `npm install`
-     - `npm run dev`
-   - Open `http://localhost:5173` in your browser.
+* 👤 **User Profile Creation**
+  Users can enter profile details such as name, age, gender, location, interests, and optional photo or bio.
 
-The app will show the marketing page, profile form, loading/matching screen, and then a result card with the matched profile and compatibility percentage.
+* 💘 **Compatibility Matching**
+  The backend calculates a **compatibility score** using profile attributes and shared interests.
 
+* ⚡ **Real-Time Matching**
+  The React frontend sends profile data to a Spring Boot **REST API endpoint** and receives the best match.
+
+* 📊 **Match Result Display**
+  The app displays a **match card** with the matched profile and compatibility percentage.
+
+---
+
+# 🛠 Tech Stack
+
+### Frontend
+
+* React
+* TypeScript
+* Vite
+* Tailwind CSS
+
+### Backend
+
+* Spring Boot
+* Spring Web
+* Spring Data JPA
+
+### Database
+
+* H2 In-Memory Database
+
+---
+
+# ⚙️ How It Works
+
+1. The user fills out a **profile form** in the React application.
+2. The frontend sends the profile data to the backend using the **`/api/match` REST endpoint**.
+3. The Spring Boot backend retrieves **sample profiles stored in the H2 database**.
+4. A **compatibility algorithm** evaluates profiles based on:
+
+   * Age similarity
+   * Location
+   * Shared interests
+5. The backend returns the **best match with a compatibilityScore**.
+6. The frontend displays the matched profile and percentage.
+
+---
+
+# 🚀 Running the Project Locally
+
+## Backend (Spring Boot)
+
+1. Open the **demo** folder in your IDE.
+
+2. Ensure you have:
+
+* **Java 17+**
+* **Maven**
+
+3. Run the main class:
+
+```java id="5y9u4x"
+com.example.demo.DemoApplication
+```
+
+The backend will start at:
+
+```id="qf2l8t"
+http://localhost:8080
+```
+
+It uses an **H2 in-memory database** for storing sample profiles.
+
+---
+
+## Frontend (React)
+
+From the project root:
+
+### Install dependencies
+
+```bash id="l1x4zn"
+npm install
+```
+
+### Start the development server
+
+```bash id="v6sbrf"
+npm run dev
+```
+
+Open the application in your browser:
+
+```id="s6c5u8"
+http://localhost:5173
+```
+
+You will see:
+
+* Landing / marketing page
+* Profile creation form
+* Matching loading screen
+* Result card with compatibility percentage
+
+---
+
+# 🔮 Future Improvements
+
+* Add **real user authentication**
+* Store profiles in a **persistent database (MySQL/PostgreSQL)**
+* Implement **real-time chat**
+* Improve the compatibility algorithm with **machine learning**
+
+---
+
+# 📜 License
+
+This project is intended for **personal and educational use only**.
+
+The source code is shared for learning purposes and should not be used for commercial applications without permission.
